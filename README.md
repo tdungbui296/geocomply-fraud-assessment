@@ -26,6 +26,19 @@ and implied speed, and identifies shared devices and IP addresses.
 GeoPy provides geodesic distance calculations. SQLite runs
 the shared-device query without an additional dependency.
 
+## Part 2 - Run the detection signal
+
+    python -m src.detection
+
+The signal identifies earlier cross-account device reuse and
+returns supporting transactions, purchase details, device
+familiarity and readable time gaps.
+
+Transactions are replayed chronologically. The detection function
+accepts an optional historical lookback period.
+
+Alerts are intended for analyst review, not automatic blocking.
+
 ## Run tests
 
     python -m pytest -q

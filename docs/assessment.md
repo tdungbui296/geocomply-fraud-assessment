@@ -156,6 +156,70 @@ notice and report larger losses.
 Unreported fraud can distort both precision and recall.
 A transaction without a complaint is not necessarily legitimate.
 
+### 2. Add a signal
+
+#### 2.1. Proposed signal - Cross-account device reuse
+
+Flag a transaction when the same device has previously been
+used by another customer.
+
+Rule A compares IP and GPS countries, while Rule B examines
+changes in individual customer behavior. Neither explicitly
+checks whether a device connects different customer accounts.
+
+In Part 1, Thao and Lan shared a device nearly two weeks apart
+and later used it within minutes of each other. I would retain
+the time between observations rather than impose a fixed
+lookback period unsupported by the available data.
+
+#### 2.2. Implementation and results
+
+The [Python function](../src/detection.py) checks each
+transaction against earlier device history during chronological
+replay. It returns matching transaction IDs, previous purchase
+details, device familiarity and time gaps.
+
+| Flagged ID | Previous device transaction | Time gap | Account switched |
+|---:|---:|---|---|
+| 17 | 2 | 13d 23h 51m | Yes |
+| 18 | 17 | 2 min | No |
+| 19 | 18 | 3 min | No |
+| 8 | 19 | 6 min | Yes |
+| 20 | 8 | 8 min | Yes |
+
+The signal flags five of the 21 transactions, including #17
+before Lan's disputed purchase. The switches between Lan and
+Thao in #8 and #20 are particularly concerning.
+
+These five alerts match five of my eight fraud verdicts in
+Part 1, but this is not validated recall because those verdicts
+are not confirmed fraud labels.
+
+The replay assumes earlier recorded transactions were available
+at detection time. The usual-device profile provides context
+but does not determine whether the signal fires.
+
+#### 2.3. When would it wrongly flag innocent customers?
+
+Family members may share a tablet, employees may use a common
+terminal, or a device may change ownership. Historical
+associations may also become outdated.
+
+Repeated alerts from legitimate device sharing could consume
+analyst capacity. I would therefore use this signal for
+investigation rather than automatic blocking and calibrate
+the lookback period using broader historical data.
+
+#### 2.4. How would a fraud ring adapt?
+
+A fraud ring could change its device-use patterns, making
+repeated device associations less visible.
+
+This limits the reliability of device reuse as a standalone
+signal. I would monitor its detection performance over time
+and combine it with location and behavioral evidence rather
+than rely on device identity alone.
+
 ## AI assistance
 
 I used AI to help draft and refine the Python code, tests and
