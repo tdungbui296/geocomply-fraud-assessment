@@ -103,6 +103,59 @@ Supporting outputs:
 [shared identifiers](../outputs/shared_identifiers.csv)
 and [investigation notes](working_notes.md).
 
+## Part 2 - Think like a detection designer (25%)
+
+### 1. Choose a rule
+
+#### 1.1. Precision and recall
+
+| Metric | Rule A | Rule B |
+|---|---:|---:|
+| Precision | 150/1,500 = 10% | 90/250 = 36% |
+| Recall | 150/200 = 75% | 90/200 = 45% |
+| Daily alerts | 1,500 | 250 |
+| Review capacity used | 500% | 83.3% |
+
+#### 1.2. Deployment decision
+
+**Deploy Rule B for analyst review.**
+
+A catches more confirmed fraud but generates five times the
+available review capacity. Reviewing 300 of A's alerts at
+random would uncover about 30 confirmed frauds, compared with
+90 from B's 250 alerts. I would use the remaining capacity
+to sample transactions flagged by A but not B.
+
+#### 1.3. Missing information that could change my decision
+
+- **Business context:** Does the client's industry and risk
+  tolerance favor catching more fraud, minimizing disruption
+  to legitimate customers, or balancing both?
+- **Rule overlap:** How much additional fraud does A catch
+  that B misses?
+- **Alert ranking:** Can A's 300 highest-risk alerts outperform B?
+- **Financial impact:** Which rule prevents greater losses
+  relative to investigation costs and customer harm?
+- **Alert volume:** Does B consistently stay within daily
+  review capacity?
+
+Neither would be preferable if both rules cost more than
+they save or duplicate better existing controls.
+
+#### 1.4. Limitations of customer-reported fraud
+
+Lan disputed the VND 4.8 million Apple purchase but not the
+three suspicious Steam purchases totaling VND 40,000. If
+those smaller purchases were unauthorized, a rule detecting
+them could be incorrectly penalized for false alarms.
+
+Since B targets unusually large purchases, its higher measured
+precision may partly reflect customers being more likely to
+notice and report larger losses.
+
+Unreported fraud can distort both precision and recall.
+A transaction without a complaint is not necessarily legitimate.
+
 ## AI assistance
 
 I used AI to help draft and refine the Python code, tests and
