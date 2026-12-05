@@ -1,0 +1,101 @@
+import csv
+import re
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from ipaddress import ip_address
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GMT7 = timezone(timedelta(hours=7))
+
+
+def load_csv(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def positive_int(value):
+    number = int(value)
+    if number <= 0:
+        raise ValueError("Expected a positive integer")
+    return number
+
+
+def parse_amount(value):
+    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", value):
+        raise ValueError("Invalid amount format")
+    return positive_int(value.replace(",", ""))
+
+
+def parse_timestamp(value):
+    timestamp = datetime.strptime(value, "%Y-%m-%d %H:%M")
+    return timestamp.replace(tzinfo=GMT7)
+
+
+def parse_coordinate(value, limit):
+    coordinate = float(value)
+    if not -limit <= coordinate <= limit:
+        raise ValueError("Coordinate outside valid range")
+    return coordinate
+
+
+def nonempty(value):
+    if not value.strip():
+        raise ValueError("Missing value")
+    return value.strip()
+
+
+def validate_transactions(rows, known_customers):
+    fields = {
+        "transaction_id": ("#", positive_int),
+        "customer": ("Customer", nonempty),
+        "timestamp": ("Time (GMT+7)", parse_timestamp),
+        "amount": ("Amount (VND)", parse_amount),
+        "vendor": ("Vendor", nonempty),
+        "latitude": ("Latitude", lambda v: parse_coordinate(v, 90)),
+        "longitude": ("Longitude", lambda v: parse_coordinate(v, 180)),
+        "ip_address": ("IP address", ip_address),
+        "device_id": ("Device ID", nonempty),
+    }
+
+    validated = []
+    for row in rows:
+        record = {"errors": []}
+
+        for key, (column, parser) in fields.items():
+            try:
+                record[key] = parser(row.get(column) or "")
+            except (ValueError, TypeError):
+                record[key] = None
+                record["errors"].append(f"invalid {column}")
+
+        if record["customer"] and record["customer"] not in known_customers:
+            record["errors"].append("unknown customer")
+
+        validated.append(record)
+
+    counts = Counter(r["transaction_id"] for r in validated)
+    for record in validated:
+        tid = record["transaction_id"]
+        if tid is not None and counts[tid] > 1:
+            record["errors"].append("duplicate transaction ID")
+
+    return validated
+
+
+def main():
+    customers = load_csv(ROOT / "data/customers.csv")
+    rows = load_csv(ROOT / "data/transactions.csv")
+    known_customers = {r["Customer"] for r in customers}
+    transactions = validate_transactions(rows, known_customers)
+
+    print(f"Transactions inspected: {len(transactions)}")
+    print(f"Transactions with errors: {sum(bool(r['errors']) for r in transactions)}")
+
+    for row, record in zip(rows, transactions):
+        if record["errors"]:
+            print(f'#{row["#"]}: {"; ".join(record["errors"])}')
+
+
+if __name__ == "__main__":
+    main()
