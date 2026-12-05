@@ -1,9 +1,11 @@
 import csv
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from ipaddress import ip_address
 from pathlib import Path
+
+from geopy.distance import geodesic
 
 ROOT = Path(__file__).resolve().parents[1]
 GMT7 = timezone(timedelta(hours=7))
@@ -72,6 +74,9 @@ def validate_transactions(rows, known_customers):
         if record["customer"] and record["customer"] not in known_customers:
             record["errors"].append("unknown customer")
 
+        if None in row or any(v is None for v in row.values()):
+            record["errors"].append("malformed CSV row")
+
         validated.append(record)
 
     counts = Counter(r["transaction_id"] for r in validated)
@@ -81,6 +86,49 @@ def validate_transactions(rows, known_customers):
             record["errors"].append("duplicate transaction ID")
 
     return validated
+
+
+def calculate_movements(transactions):
+    groups = defaultdict(list)
+    evidence = []
+
+    for row in transactions:
+        result = dict(row, previous_id=None, elapsed_hours=None,
+                      distance_km=None, speed_kmh=None)
+        evidence.append(result)
+
+        if row["customer"] and "unknown customer" not in row["errors"]:
+            groups[row["customer"]].append(result)
+
+    for rows in groups.values():
+        # An undated transaction prevents reliable predecessor selection.
+        if any(row["timestamp"] is None for row in rows):
+            continue
+
+        rows.sort(key=lambda row: row["timestamp"])
+        timestamps = Counter(row["timestamp"] for row in rows)
+
+        for previous, current in zip(rows, rows[1:]):
+            if any(timestamps[r["timestamp"]] > 1 for r in (previous, current)):
+                continue
+
+            current["previous_id"] = previous["transaction_id"]
+            hours = (current["timestamp"] - previous["timestamp"]).total_seconds() / 3600
+            current["elapsed_hours"] = hours
+
+            coords = (previous["latitude"], previous["longitude"],
+                      current["latitude"], current["longitude"])
+
+            if None in coords or hours <= 0:
+                continue
+
+            if any("malformed CSV row" in r["errors"] for r in (previous, current)):
+                continue
+
+            distance = geodesic(coords[:2], coords[2:]).km
+            current.update(distance_km=distance, speed_kmh=distance / hours)
+
+    return evidence
 
 
 def main():
@@ -95,6 +143,24 @@ def main():
     for row, record in zip(rows, transactions):
         if record["errors"]:
             print(f'#{row["#"]}: {"; ".join(record["errors"])}')
+
+
+    movements = calculate_movements(transactions)
+    print(f"Calculable movements: {sum(r['distance_km'] is not None for r in movements)}")
+
+    print("\nPrevious -> Current | Hours | Distance (km) | Speed (km/h)")
+    for row in movements:
+        previous = row["previous_id"]
+        current = row["transaction_id"]
+
+        if previous is None:
+            continue
+
+        if row["distance_km"] is None:
+            print(f"{previous} -> {current}: unavailable")
+        else:
+            print(f"{previous} -> {current}: {row['elapsed_hours']:.2f} h | "
+                  f"{row['distance_km']:.2f} km | {row['speed_kmh']:.2f} km/h")
 
 
 if __name__ == "__main__":
