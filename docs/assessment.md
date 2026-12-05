@@ -31,7 +31,7 @@ coordinates in #6 are unusual but valid.
 | Link | Strength | Evidence |
 |---|---|---|
 | Thao-Lan: shared device | Strong | Six transactions share A8:20:66:58:8D:41, including disputed #20. |
-| Thao-Lan: temporal interleaving | Strong | #17, #18, #19, #8 and #20 alternate between accounts within 19 minutes on the same device. |
+| Thao-Lan: temporal interleaving | Strong | #17, #18, #19, #8 and #20 interleave across two accounts within 19 minutes on the same device. |
 | Thao-Lan: geographic proximity | Weak alone | #3, #5 and #8 are within 99 m, 164 m and 11.47 m of Lan's recorded cluster. |
 | Thao-Lan: IP similarity | Weak | #8 and #17-20 share a /24 prefix; eight transactions share a broader /16 prefix. |
 | Thao-Minh: exact IP | Weak | #4 and #15 share 173.166.164.121 but use different devices and recorded locations, 63h 44m apart. |
@@ -91,3 +91,14 @@ Supporting outputs:
 [transaction evidence](../outputs/transaction_evidence.csv),
 [shared identifiers](../outputs/shared_identifiers.csv)
 and [investigation notes](working_notes.md).
+
+## AI assistance
+
+I used AI to help draft and refine the Python code, tests and
+written analysis. I checked the source data and executed the
+calculations and tests locally. I disagreed with enforcing
+strict timestamp formatting because harmless differences in
+representation should not discard otherwise valid evidence.
+I also investigated the geographic proximity and temporal
+interleaving between Thao's and Lan's transactions to strengthen
+the connection analysis.
