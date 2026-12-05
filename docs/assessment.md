@@ -31,45 +31,56 @@ coordinates in #6 are unusual but valid.
 | Link | Strength | Evidence |
 |---|---|---|
 | Thao-Lan: shared device | Strong | Six transactions share A8:20:66:58:8D:41, including disputed #20. |
-| Thao-Lan: temporal interleaving | Strong | #17, #18, #19, #8 and #20 interleave across two accounts within 19 minutes on the same device. |
+| Thao-Lan: temporal interleaving | Strong corroboration | #17, #18, #19, #8 and #20 interleave across two accounts within 19 minutes on the same device. |
 | Thao-Lan: geographic proximity | Weak alone | #3, #5 and #8 are within 99 m, 164 m and 11.47 m of Lan's recorded cluster. |
 | Thao-Lan: IP similarity | Weak | #8 and #17-20 share a /24 prefix; eight transactions share a broader /16 prefix. |
 | Thao-Minh: exact IP | Weak | #4 and #15 share 173.166.164.121 but use different devices and recorded locations, 63h 44m apart. |
 | Thao-Minh: IP similarity | Weak | #4, #6 and #15 share the broader 173.166.0.0/16 prefix. |
 
 Thao and Lan likely experienced related unauthorized activity.
-The three small Steam purchases suggest possible payment testing.
-Lan's return to her usual device, earlier IP and coordinates in
-#21 retrospectively strengthens suspicion of #20. The implied
-speed between them is 1,171 km/h.
+The timing, geographic proximity and IP similarity reinforce
+the shared-device finding but are not necessarily independent
+evidence.
 
-There is no observed direct link between Lan and Minh.
+Lan disputed only #20. The fraud verdicts for #17-19 are inferred
+from the shared-device sequence, which suggests possible payment
+testing. Her return to the usual device, earlier IP and coordinates
+in #21, with an implied speed of 1,171 km/h from #20, provides
+retrospective corroboration.
+
+No direct Lan-Minh link is observed.
 
 **Was Minh's card freeze justified?**
 
-No, not on the supplied evidence alone. All five transactions
-use his usual device, and his maximum implied speed of 508 km/h
-is consistent with plausible work travel. His reported company
-VPN use provides a possible explanation for the IP observations,
-but the specific IP addresses are unverified.
+No, not on the supplied evidence alone. Before September 12,
+Minh's four recorded transactions (#11-14) consistently used
+his usual device, with plausible movement and a maximum implied
+speed of 508 km/h. Flagging him for verification was reasonable,
+but freezing his card appears disproportionate.
 
-The freeze time is unknown, so #15 may not have been available
-when the bank made its decision. Additional evidence could
-change this assessment.
+His reported work travel and company VPN use offer plausible
+explanations for the location and IP observations. Specific
+VPN attribution remains unverified.
+
+Transaction #15 further supports usual-device consistency,
+but may not have been available when the bank acted. The exact
+freeze time and triggering rule are unknown.
 
 **Recommended actions**
 
-- Thao: secure account access, revoke suspicious sessions
-  and confirm individual transactions, prioritizing #9.
-- Lan: investigate #17-20 together, verify authorization
-  and secure compromised access.
-- Minh: verify travel and VPN context through targeted review
-  or step-up authentication; lift the freeze if verification succeeds.
+- Thao: secure account access, revoke suspicious sessions and
+  confirm individual transactions, prioritizing #9.
+- Lan: investigate #17-20 together, verify authorization and
+  revoke suspicious sessions where identified.
+- Minh: use step-up authentication and targeted review rather
+  than continued blanket restriction; lift the freeze if
+  verification succeeds.
 
-Investigate the shared device before imposing device restrictions.
+Investigate the shared device before imposing restrictions.
 Location anomalies may reflect spoofing, inaccurate telemetry
 or different operators. IP similarities may reflect shared
-infrastructure, VPNs or proxies. These remain unverified hypotheses.
+infrastructure, VPNs or proxies. These hypotheses require
+further verification.
 
 ### 3. Code it
 
