@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" role="img" aria-labelledby="workflow-title workflow-desc">
+<title id="workflow-title">AI investigation workflow</title>
+<desc id="workflow-desc">Four evidence tools supply a draft assessment. The mandatory fifth tool validates it. A correctable error allows one revision. Verified sufficient assessments go to an analyst; unresolved cases stop and are handed off.</desc>
+<defs><marker id="workflow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#5d6269"/></marker></defs>
+<rect width="840" height="440" fill="#ffffff"/>
+<g stroke="#5d6269" stroke-width="1.6" fill="none" marker-end="url(#workflow-arrow)">
+<path d="M352 52 V72"/>
+<path d="M352 124 V144"/>
+<path d="M352 192 V212"/>
+<path d="M352 260 V280"/>
+<path d="M472 316 H592"/>
+<path d="M352 352 V388"/>
+<path d="M232 316 H56 Q48 316 48 308 V176 Q48 168 56 168 H208"/>
+</g>
+<g stroke="#737881" stroke-width="1.3" fill="#f7f8f9">
+<rect x="212" y="12" width="280" height="40" rx="20"/>
+<rect x="212" y="72" width="280" height="52" rx="6"/>
+<rect x="212" y="144" width="280" height="48" rx="6"/>
+<rect x="212" y="212" width="280" height="48" rx="6"/>
+<path d="M352 280 L472 316 L352 352 L232 316 Z" fill="#fff"/>
+<rect x="592" y="292" width="236" height="48" rx="24"/>
+<rect x="212" y="388" width="280" height="44" rx="22" stroke="#a43c20" fill="#fff3ed"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#2d3142" text-anchor="middle" font-size="17" font-weight="600">
+<text x="352" y="37">Receive disputed case</text>
+<text x="352" y="93">Call four evidence tools</text>
+<text x="352" y="165">LLM drafts and self-checks</text>
+<text x="352" y="233">Call mandatory validator</text>
+<text x="352" y="312" font-size="15">Verified and</text><text x="352" y="330" font-size="15">sufficient?</text>
+<text x="710" y="312">Return assessment</text>
+<text x="352" y="407" fill="#923619">Stop and hand off</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#555b62" text-anchor="middle" font-size="13">
+<text x="352" y="111">Retrieve evidence and calculate</text>
+<text x="352" y="181">Bounded follow-up calls</text>
+<text x="352" y="250">validate_assessment (tool 5)</text>
+<text x="710" y="328">Fraud / Legit · Analyst review</text>
+<text x="352" y="423">Needs human · Evidence and gaps</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#555b62" text-anchor="middle">
+<text x="532" y="306">PASS</text>
+<text x="399" y="374">UNRESOLVED</text>
+<text x="140" y="291">CORRECTABLE ERROR</text><text x="140" y="306">REVISE ONCE</text>
+</g>
+</svg>
