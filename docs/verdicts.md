@@ -5,7 +5,7 @@ I assessed each transaction using the supplied records, including later activity
 Evidence:
 - [E1: Transaction evidence](../outputs/transaction_evidence.csv)
 - [E2: Shared identifiers](../outputs/shared_identifiers.csv)
-- [N1: Investigation notes](working_notes.md)
+- [N1: Investigation notes](../README.md#investigation-notes)
 - [Customer records](../data/customers.csv)
 - [Transaction records](../data/transactions.csv)
 
